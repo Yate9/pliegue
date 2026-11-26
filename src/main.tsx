@@ -1,8 +1,6 @@
-declare const ReactDOM: typeof import('react-dom/client');
+import { App } from './App.js';
 
-function App() {
-  return <main><h1>Pliegue</h1><p>Librería independiente de narrativa, poesía y ensayo.</p></main>;
-}
+declare const ReactDOM: typeof import('react-dom/client');
 
 function mount() {
   const container = document.getElementById('root');
