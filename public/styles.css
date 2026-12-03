@@ -85,6 +85,105 @@ h1 {
   margin: 0;
 }
 
+.featured {
+  margin-top: 3rem;
+}
+
+.featured h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-stage {
+  display: grid;
+  place-items: center;
+  padding: 1rem .75rem;
+  background: #ece5d7;
+}
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  width: 85%;
+  max-width: 11rem;
+  aspect-ratio: 8 / 13;
+  background: var(--green);
+  box-shadow: .25rem .4rem .8rem #27251f40;
+}
+
+.cover img {
+  position: absolute;
+  width: 400%;
+  height: 300%;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, #171714ed);
+}
+
+.cover-lettering {
+  position: absolute;
+  z-index: 1;
+  inset: auto 9% 9%;
+  display: grid;
+  gap: .5em;
+  color: #fff8ea;
+}
+
+.cover-lettering strong {
+  font-size: 13cqw;
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+.cover-lettering small {
+  font: bold 6cqw/1.2 Arial, Helvetica, sans-serif;
+}
+
+.book-card h3 {
+  margin: .75rem 0 .25rem;
+  font-size: 1.2rem;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.book-card p {
+  margin: .25rem 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .9rem;
+}
+
+.book-author {
+  color: #59564b;
+}
+
+.book-price {
+  color: var(--green);
+  font-weight: bold;
+}
+
+@media (max-width: 950px) {
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
   .container {
     width: calc(100% - 2rem);
@@ -92,5 +191,9 @@ h1 {
 
   .main-content {
     padding-block: 1.5rem;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

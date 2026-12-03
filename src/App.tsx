@@ -1,3 +1,5 @@
+import { FeaturedBooks } from './FeaturedBooks.js';
+
 export function App() {
   return (
     <>
@@ -16,6 +18,7 @@ export function App() {
             un libro al que quieras volver.
           </p>
         </section>
+        <FeaturedBooks />
       </main>
 
       <footer className="site-footer">
