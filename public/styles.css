@@ -42,6 +42,37 @@ body {
   text-decoration: none;
 }
 
+.header-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-nav a {
+  padding-block: .35rem;
+  border-bottom: 2px solid transparent;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current='page'] {
+  border-bottom-color: var(--green);
+}
+
+.main-content:focus {
+  outline: none;
+}
+
 a:focus-visible {
   outline: 3px solid #a85120;
   outline-offset: 5px;
