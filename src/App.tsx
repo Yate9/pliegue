@@ -1,5 +1,5 @@
 import { FeaturedBooks } from './FeaturedBooks.js';
-import { BookGrid } from './BookGrid.js';
+import { Catalog } from './Catalog.js';
 import { loadBooks } from './books.js';
 import type { Book } from './books.js';
 
@@ -36,7 +36,7 @@ export function App() {
       return <p role="alert">No se pudieron cargar los libros. <button type="button" onClick={() => window.location.reload()}>Volver a intentar</button></p>;
     }
     if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
-    return featured ? <FeaturedBooks books={books} /> : <BookGrid books={books} />;
+    return featured ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
   }
 
   return (
