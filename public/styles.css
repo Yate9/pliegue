@@ -401,6 +401,23 @@ h1 {
   white-space: nowrap;
 }
 
+.remove-from-cart {
+  display: block;
+  margin-top: .5rem;
+  padding: .5rem 0;
+  border: 0;
+  background: transparent;
+  color: #943d1c;
+  font: .9rem Arial, Helvetica, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.remove-from-cart:hover {
+  color: #65250d;
+}
+
 .cart-quantity {
   display: inline-flex;
   align-items: center;

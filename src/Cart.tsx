@@ -8,9 +8,10 @@ interface CartProps {
   books: Book[];
   quantities: CartQuantities;
   changeQuantity: (id: string, delta: -1 | 1) => void;
+  removeFromCart: (id: string) => void;
 }
 
-export function Cart({ books, quantities, changeQuantity }: CartProps) {
+export function Cart({ books, quantities, changeQuantity, removeFromCart }: CartProps) {
   const selectedBooks = books.filter((book) => quantities[book.id] > 0);
   const total = selectedBooks.reduce((sum, book) => sum + book.priceCents * quantities[book.id], 0);
 
@@ -37,6 +38,12 @@ export function Cart({ books, quantities, changeQuantity }: CartProps) {
                     <button type="button" aria-label={'Aumentar cantidad de ' + book.title}
                       onClick={() => changeQuantity(book.id, 1)}>+</button>
                   </div>
+                  <button className="remove-from-cart" type="button"
+                    aria-label={'Eliminar ' + book.title} onClick={() => {
+                      if (window.confirm('¿Quieres eliminar todos los ejemplares de «' + book.title + '» del carrito?')) {
+                        removeFromCart(book.id);
+                      }
+                    }}>Eliminar</button>
                 </div>
                 <strong className="cart-subtotal">{formatPrice(book.priceCents * quantities[book.id])}</strong>
               </li>

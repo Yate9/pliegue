@@ -46,6 +46,14 @@ export function App() {
     changeQuantity(id, 1);
   }
 
+  function removeFromCart(id: string) {
+    setQuantities((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+  }
+
   function renderContent() {
     if (status === 'loading') return <p role="status">Cargando libros…</p>;
     if (status === 'error') {
@@ -56,7 +64,10 @@ export function App() {
       return route === '/' ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
     }
     if (route === '/carrito') {
-      return <Cart books={books} quantities={quantities} changeQuantity={changeQuantity} />;
+      return (
+        <Cart books={books} quantities={quantities}
+          changeQuantity={changeQuantity} removeFromCart={removeFromCart} />
+      );
     }
     const book = books.find((item) => route === '/libro/' + item.id);
     if (book) {
