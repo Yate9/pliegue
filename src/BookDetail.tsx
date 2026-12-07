@@ -2,7 +2,13 @@ import { Cover } from './Cover.js';
 import { formatPrice } from './books.js';
 import type { Book } from './books.js';
 
-export function BookDetail({ book }: { book: Book }) {
+interface BookDetailProps {
+  book: Book;
+  quantity: number;
+  addToCart: (id: string) => void;
+}
+
+export function BookDetail({ book, quantity, addToCart }: BookDetailProps) {
   return (
     <section aria-labelledby="book-title">
       <a className="back-link" href="#/catalogo">← Volver al catálogo</a>
@@ -13,6 +19,12 @@ export function BookDetail({ book }: { book: Book }) {
           <p className="detail-author">{book.author}</p>
           <p className="detail-price">{formatPrice(book.priceCents)}</p>
           <p>{book.description}</p>
+          <button className="add-to-cart" type="button" onClick={() => addToCart(book.id)}>
+            Añadir al carrito
+          </button>
+          <p className="cart-feedback" role="status">
+            {quantity > 0 && <>Ejemplares en el carrito: {quantity}. <a href="#/carrito">Ver carrito</a></>}
+          </p>
           <dl className="book-specifications">
             <div><dt>Género</dt><dd>{book.genre}</dd></div>
             <div><dt>Formato</dt><dd>{book.format}</dd></div>

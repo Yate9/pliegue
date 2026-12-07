@@ -3,12 +3,16 @@ import { Catalog } from './Catalog.js';
 import { loadBooks } from './books.js';
 import type { Book } from './books.js';
 import { BookDetail } from './BookDetail.js';
+import { Cart } from './Cart.js';
+import type { CartQuantities } from './Cart.js';
 
 export function App() {
   const [route, setRoute] = React.useState(() => window.location.hash.slice(1) || '/');
   const [books, setBooks] = React.useState<Book[]>([]);
   const [status, setStatus] = React.useState<'loading' | 'ready' | 'error'>('loading');
   const main = React.useRef<HTMLElement>(null);
+  const [quantities, setQuantities] = React.useState<CartQuantities>({});
+  const cartCount = Object.values(quantities).reduce((sum, quantity) => sum + quantity, 0);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -31,6 +35,13 @@ export function App() {
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
 
+  function addToCart(id: string) {
+    setQuantities((current) => ({
+      ...current,
+      [id]: (current[id] ?? 0) + 1,
+    }));
+  }
+
   function renderContent() {
     if (status === 'loading') return <p role="status">Cargando libros…</p>;
     if (status === 'error') {
@@ -40,8 +51,11 @@ export function App() {
       if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
       return route === '/' ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
     }
+    if (route === '/carrito') return <Cart books={books} quantities={quantities} />;
     const book = books.find((item) => route === '/libro/' + item.id);
-    if (book) return <BookDetail book={book} />;
+    if (book) {
+      return <BookDetail book={book} quantity={quantities[book.id] ?? 0} addToCart={addToCart} />;
+    }
     return (
       <section>
         <h1>Página no encontrada</h1>
@@ -58,6 +72,9 @@ export function App() {
           <nav className="main-nav" aria-label="Navegación principal">
             <a href="#/" aria-current={route === '/' ? 'page' : undefined}>Inicio</a>
             <a href="#/catalogo" aria-current={route === '/catalogo' ? 'page' : undefined}>Catálogo</a>
+            <a href="#/carrito" aria-current={route === '/carrito' ? 'page' : undefined}>
+              Carrito ({cartCount})
+            </a>
           </nav>
         </div>
       </header>

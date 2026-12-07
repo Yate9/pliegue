@@ -342,6 +342,74 @@ h1 {
   margin-top: 2rem;
 }
 
+.add-to-cart {
+  padding: .8rem 1.1rem;
+  border: 1px solid var(--green);
+  border-radius: .2rem;
+  background: var(--green);
+  color: #fff8ea;
+  font: inherit;
+  cursor: pointer;
+}
+
+.add-to-cart:hover {
+  background: #16342c;
+}
+
+.cart-feedback {
+  min-height: 1.6em;
+  color: var(--green);
+}
+
+.cart-feedback a {
+  color: inherit;
+}
+
+.cart-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-cover .cover {
+  width: 100%;
+}
+
+.cart-book a {
+  color: var(--green);
+  font-size: 1.25rem;
+  text-underline-offset: .15em;
+}
+
+.cart-book p {
+  margin: .25rem 0 0;
+  color: #59564b;
+  font: .9rem/1.5 Arial, Helvetica, sans-serif;
+}
+
+.cart-subtotal {
+  white-space: nowrap;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 1.5rem;
+  color: var(--green);
+}
+
 .pagination button {
   min-width: 2.75rem;
   min-height: 2.75rem;
@@ -367,6 +435,15 @@ h1 {
 }
 
 @media (max-width: 600px) {
+  .cart-item {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .cart-subtotal {
+    grid-column: 2;
+  }
+
   .book-detail {
     grid-template-columns: 1fr;
   }
