@@ -2,6 +2,7 @@ import { FeaturedBooks } from './FeaturedBooks.js';
 import { Catalog } from './Catalog.js';
 import { loadBooks } from './books.js';
 import type { Book } from './books.js';
+import { BookDetail } from './BookDetail.js';
 
 export function App() {
   const [route, setRoute] = React.useState(() => window.location.hash.slice(1) || '/');
@@ -30,13 +31,23 @@ export function App() {
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
 
-  function renderBooks(featured: boolean) {
+  function renderContent() {
     if (status === 'loading') return <p role="status">Cargando libros…</p>;
     if (status === 'error') {
       return <p role="alert">No se pudieron cargar los libros. <button type="button" onClick={() => window.location.reload()}>Volver a intentar</button></p>;
     }
-    if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
-    return featured ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
+    if (route === '/' || route === '/catalogo') {
+      if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
+      return route === '/' ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
+    }
+    const book = books.find((item) => route === '/libro/' + item.id);
+    if (book) return <BookDetail book={book} />;
+    return (
+      <section>
+        <h1>Página no encontrada</h1>
+        <a href="#/catalogo">Volver al catálogo</a>
+      </section>
+    );
   }
 
   return (
@@ -52,7 +63,7 @@ export function App() {
       </header>
 
       <main className="container main-content" ref={main} tabIndex={-1}>
-        {route === '/' && <>
+        {route === '/' && (
         <section className="introduction" aria-labelledby="welcome-title">
           <h1 id="welcome-title">Tu próxima gran lectura.</h1>
           <p>
@@ -61,20 +72,9 @@ export function App() {
             un libro al que quieras volver.
           </p>
         </section>
-        {renderBooks(true)}
-        </>}
-        {route === '/catalogo' && (
-          <section aria-labelledby="catalog-title">
-            <h1 id="catalog-title">Catálogo</h1>
-            {renderBooks(false)}
-          </section>
         )}
-        {route !== '/' && route !== '/catalogo' && (
-          <section>
-            <h1>Página no encontrada</h1>
-            <a href="#/">Volver al inicio</a>
-          </section>
-        )}
+        {route === '/catalogo' && <h1>Catálogo</h1>}
+        {renderContent()}
       </main>
 
       <footer className="site-footer">
