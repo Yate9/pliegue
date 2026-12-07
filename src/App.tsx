@@ -35,11 +35,15 @@ export function App() {
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
 
-  function addToCart(id: string) {
+  function changeQuantity(id: string, delta: -1 | 1) {
     setQuantities((current) => ({
       ...current,
-      [id]: (current[id] ?? 0) + 1,
+      [id]: Math.max(1, (current[id] ?? 0) + delta),
     }));
+  }
+
+  function addToCart(id: string) {
+    changeQuantity(id, 1);
   }
 
   function renderContent() {
@@ -51,7 +55,9 @@ export function App() {
       if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
       return route === '/' ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
     }
-    if (route === '/carrito') return <Cart books={books} quantities={quantities} />;
+    if (route === '/carrito') {
+      return <Cart books={books} quantities={quantities} changeQuantity={changeQuantity} />;
+    }
     const book = books.find((item) => route === '/libro/' + item.id);
     if (book) {
       return <BookDetail book={book} quantity={quantities[book.id] ?? 0} addToCart={addToCart} />;

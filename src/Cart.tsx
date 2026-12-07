@@ -4,7 +4,13 @@ import type { Book } from './books.js';
 
 export type CartQuantities = Record<string, number>;
 
-export function Cart({ books, quantities }: { books: Book[]; quantities: CartQuantities }) {
+interface CartProps {
+  books: Book[];
+  quantities: CartQuantities;
+  changeQuantity: (id: string, delta: -1 | 1) => void;
+}
+
+export function Cart({ books, quantities, changeQuantity }: CartProps) {
   const selectedBooks = books.filter((book) => quantities[book.id] > 0);
   const total = selectedBooks.reduce((sum, book) => sum + book.priceCents * quantities[book.id], 0);
 
@@ -23,13 +29,20 @@ export function Cart({ books, quantities }: { books: Book[]; quantities: CartQua
                   <a href={'#/libro/' + book.id}>{book.title}</a>
                   <p>{book.author}</p>
                   <p>{formatPrice(book.priceCents)} por ejemplar</p>
-                  <p>Cantidad: {quantities[book.id]}</p>
+                  <div className="cart-quantity" role="group" aria-label={'Cantidad de ' + book.title}>
+                    <button type="button" aria-label={'Disminuir cantidad de ' + book.title}
+                      disabled={quantities[book.id] === 1}
+                      onClick={() => changeQuantity(book.id, -1)}>−</button>
+                    <output aria-label={'Ejemplares de ' + book.title}>{quantities[book.id]}</output>
+                    <button type="button" aria-label={'Aumentar cantidad de ' + book.title}
+                      onClick={() => changeQuantity(book.id, 1)}>+</button>
+                  </div>
                 </div>
                 <strong className="cart-subtotal">{formatPrice(book.priceCents * quantities[book.id])}</strong>
               </li>
             ))}
           </ul>
-          <p className="cart-total">Total <strong>{formatPrice(total)}</strong></p>
+          <p className="cart-total" aria-live="polite">Total <strong>{formatPrice(total)}</strong></p>
           <a className="back-link" href="#/catalogo">Seguir explorando el catálogo</a>
         </>
       )}

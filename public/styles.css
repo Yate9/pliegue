@@ -401,6 +401,43 @@ h1 {
   white-space: nowrap;
 }
 
+.cart-quantity {
+  display: inline-flex;
+  align-items: center;
+  margin-top: .6rem;
+  border: 1px solid #8e8777;
+  border-radius: .2rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cart-quantity button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.cart-quantity button:hover:enabled {
+  background: #ece5d7;
+}
+
+.cart-quantity button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.cart-quantity output {
+  min-width: 2rem;
+  padding-inline: .25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .cart-total {
   display: flex;
   justify-content: flex-end;
