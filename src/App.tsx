@@ -66,7 +66,8 @@ export function App() {
     if (route === '/carrito') {
       return (
         <Cart books={books} quantities={quantities}
-          changeQuantity={changeQuantity} removeFromCart={removeFromCart} />
+          changeQuantity={changeQuantity} removeFromCart={removeFromCart}
+          clearCart={() => setQuantities({})} />
       );
     }
     const book = books.find((item) => route === '/libro/' + item.id);

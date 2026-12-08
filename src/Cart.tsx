@@ -9,9 +9,10 @@ interface CartProps {
   quantities: CartQuantities;
   changeQuantity: (id: string, delta: -1 | 1) => void;
   removeFromCart: (id: string) => void;
+  clearCart: () => void;
 }
 
-export function Cart({ books, quantities, changeQuantity, removeFromCart }: CartProps) {
+export function Cart({ books, quantities, changeQuantity, removeFromCart, clearCart }: CartProps) {
   const selectedBooks = books.filter((book) => quantities[book.id] > 0);
   const total = selectedBooks.reduce((sum, book) => sum + book.priceCents * quantities[book.id], 0);
 
@@ -50,6 +51,11 @@ export function Cart({ books, quantities, changeQuantity, removeFromCart }: Cart
             ))}
           </ul>
           <p className="cart-total" aria-live="polite">Total <strong>{formatPrice(total)}</strong></p>
+          <button className="remove-from-cart" type="button" onClick={() => {
+            if (window.confirm('¿Quieres vaciar el carrito y eliminar todos los libros y sus ejemplares?')) {
+              clearCart();
+            }
+          }}>Vaciar carrito</button>
           <a className="back-link" href="#/catalogo">Seguir explorando el catálogo</a>
         </>
       )}
