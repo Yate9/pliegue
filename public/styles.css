@@ -464,7 +464,9 @@ h1 {
   color: var(--green);
 }
 
-.pagination button {
+.pagination a {
+  display: grid;
+  place-items: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: .5rem;
@@ -473,11 +475,12 @@ h1 {
   background: var(--paper);
   color: var(--green);
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.pagination button:hover,
-.pagination button[aria-current='page'] {
+.pagination a:hover,
+.pagination a[aria-current='page'] {
   background: var(--green);
   color: #fff8ea;
 }

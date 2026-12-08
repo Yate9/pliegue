@@ -7,22 +7,32 @@ function normalize(text: string) {
   return text.toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
-export function Catalog({ books }: { books: Book[] }) {
-  const [input, setInput] = React.useState('');
-  const [query, setQuery] = React.useState('');
-  const [selectedPage, setSelectedPage] = React.useState(1);
+function catalogLink(query: string, page: number) {
+  const params = new URLSearchParams();
+  if (query) params.set('q', query);
+  if (page > 1) params.set('pagina', String(page));
+  return '#/catalogo' + (params.size ? '?' + params.toString() : '');
+}
+
+export function Catalog({ books, params }: { books: Book[]; params: URLSearchParams }) {
+  const query = (params.get('q') ?? '').trim();
+  const [input, setInput] = React.useState(query);
   const term = normalize(query);
   const matches = books.filter((book) =>
     normalize(book.title).includes(term) || normalize(book.description).includes(term),
   );
   const pageCount = Math.ceil(matches.length / pageSize);
-  const page = Math.min(selectedPage, Math.max(1, pageCount));
+  const requestedPage = Number(params.get('pagina') ?? '1');
+  const page = Number.isInteger(requestedPage)
+    ? Math.max(1, Math.min(requestedPage, pageCount))
+    : 1;
   const visibleBooks = matches.slice((page - 1) * pageSize, page * pageSize);
 
   function search(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setQuery(input.trim());
-    setSelectedPage(1);
+    const text = input.trim();
+    setInput(text);
+    window.location.hash = catalogLink(text, 1);
   }
 
   return (
@@ -46,9 +56,9 @@ export function Catalog({ books }: { books: Book[] }) {
       {pageCount > 1 && (
         <nav className="pagination" aria-label="Páginas del catálogo">
           {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
-            <button type="button" key={number} aria-label={'Página ' + number}
+            <a key={number} aria-label={'Página ' + number} href={catalogLink(query, number)}
               aria-current={page === number ? 'page' : undefined}
-              onClick={() => setSelectedPage(number)}>{number}</button>
+            >{number}</a>
           ))}
         </nav>
       )}

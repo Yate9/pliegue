@@ -8,6 +8,8 @@ import type { CartQuantities } from './Cart.js';
 
 export function App() {
   const [route, setRoute] = React.useState(() => window.location.hash.slice(1) || '/');
+  const [path, search = ''] = route.split('?');
+  const params = new URLSearchParams(search);
   const [books, setBooks] = React.useState<Book[]>([]);
   const [status, setStatus] = React.useState<'loading' | 'ready' | 'error'>('loading');
   const main = React.useRef<HTMLElement>(null);
@@ -59,18 +61,20 @@ export function App() {
     if (status === 'error') {
       return <p role="alert">No se pudieron cargar los libros. <button type="button" onClick={() => window.location.reload()}>Volver a intentar</button></p>;
     }
-    if (route === '/' || route === '/catalogo') {
+    if (path === '/' || path === '/catalogo') {
       if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
-      return route === '/' ? <FeaturedBooks books={books} /> : <Catalog books={books} />;
+      return path === '/'
+        ? <FeaturedBooks books={books} />
+        : <Catalog key={params.get('q') ?? ''} books={books} params={params} />;
     }
-    if (route === '/carrito') {
+    if (path === '/carrito') {
       return (
         <Cart books={books} quantities={quantities}
           changeQuantity={changeQuantity} removeFromCart={removeFromCart}
           clearCart={() => setQuantities({})} />
       );
     }
-    const book = books.find((item) => route === '/libro/' + item.id);
+    const book = books.find((item) => path === '/libro/' + item.id);
     if (book) {
       return <BookDetail book={book} quantity={quantities[book.id] ?? 0} addToCart={addToCart} />;
     }
@@ -88,9 +92,9 @@ export function App() {
         <div className="container header-content">
           <a className="wordmark" href="#/" aria-label="Pliegue, inicio">Pliegue</a>
           <nav className="main-nav" aria-label="Navegación principal">
-            <a href="#/" aria-current={route === '/' ? 'page' : undefined}>Inicio</a>
-            <a href="#/catalogo" aria-current={route === '/catalogo' ? 'page' : undefined}>Catálogo</a>
-            <a href="#/carrito" aria-current={route === '/carrito' ? 'page' : undefined}>
+            <a href="#/" aria-current={path === '/' ? 'page' : undefined}>Inicio</a>
+            <a href="#/catalogo" aria-current={path === '/catalogo' ? 'page' : undefined}>Catálogo</a>
+            <a href="#/carrito" aria-current={path === '/carrito' ? 'page' : undefined}>
               Carrito ({cartCount})
             </a>
           </nav>
@@ -98,7 +102,7 @@ export function App() {
       </header>
 
       <main className="container main-content" ref={main} tabIndex={-1}>
-        {route === '/' && (
+        {path === '/' && (
         <section className="introduction" aria-labelledby="welcome-title">
           <h1 id="welcome-title">Tu próxima gran lectura.</h1>
           <p>
@@ -108,7 +112,7 @@ export function App() {
           </p>
         </section>
         )}
-        {route === '/catalogo' && <h1>Catálogo</h1>}
+        {path === '/catalogo' && <h1>Catálogo</h1>}
         {renderContent()}
       </main>
 
