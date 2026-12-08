@@ -51,7 +51,7 @@ export function Catalog({ books, params }: { books: Book[]; params: URLSearchPar
         {pageCount > 1 && <> · Página {page} de {pageCount}</>}
       </p>
       {matches.length > 0
-        ? <BookGrid books={visibleBooks} />
+        ? <BookGrid books={visibleBooks} catalogHref={catalogLink(query, page)} />
         : <p>No se encontraron libros. Prueba con otra palabra del título o la descripción.</p>}
       {pageCount > 1 && (
         <nav className="pagination" aria-label="Páginas del catálogo">

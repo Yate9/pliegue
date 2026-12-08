@@ -76,7 +76,14 @@ export function App() {
     }
     const book = books.find((item) => path === '/libro/' + item.id);
     if (book) {
-      return <BookDetail book={book} quantity={quantities[book.id] ?? 0} addToCart={addToCart} />;
+      const requestedCatalog = params.get('catalogo') ?? '#/catalogo';
+      const catalogHref = requestedCatalog === '#/catalogo' || requestedCatalog.startsWith('#/catalogo?')
+        ? requestedCatalog
+        : '#/catalogo';
+      return (
+        <BookDetail book={book} quantity={quantities[book.id] ?? 0}
+          addToCart={addToCart} catalogHref={catalogHref} />
+      );
     }
     return (
       <section>

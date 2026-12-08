@@ -6,12 +6,13 @@ interface BookDetailProps {
   book: Book;
   quantity: number;
   addToCart: (id: string) => void;
+  catalogHref: string;
 }
 
-export function BookDetail({ book, quantity, addToCart }: BookDetailProps) {
+export function BookDetail({ book, quantity, addToCart, catalogHref }: BookDetailProps) {
   return (
     <section aria-labelledby="book-title">
-      <a className="back-link" href="#/catalogo">← Volver al catálogo</a>
+      <a className="back-link" href={catalogHref}>← Volver al catálogo</a>
       <div className="book-detail">
         <div className="detail-stage"><Cover book={book} /></div>
         <div className="detail-copy">
