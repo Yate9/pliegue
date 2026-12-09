@@ -12,6 +12,7 @@ export function App() {
   const params = new URLSearchParams(search);
   const [books, setBooks] = React.useState<Book[]>([]);
   const [status, setStatus] = React.useState<'loading' | 'ready' | 'error'>('loading');
+  const [loadAttempt, setLoadAttempt] = React.useState(0);
   const main = React.useRef<HTMLElement>(null);
   const [quantities, setQuantities] = React.useState<CartQuantities>({});
   const cartCount = Object.values(quantities).reduce((sum, quantity) => sum + quantity, 0);
@@ -19,13 +20,19 @@ export function App() {
   React.useEffect(() => {
     const controller = new AbortController();
     loadBooks(controller.signal).then((catalog) => {
+      if (controller.signal.aborted) return;
       setBooks(catalog);
       setStatus('ready');
     }).catch(() => {
       if (!controller.signal.aborted) setStatus('error');
     });
     return () => controller.abort();
-  }, []);
+  }, [loadAttempt]);
+
+  function retryCatalog() {
+    setStatus('loading');
+    setLoadAttempt((attempt) => attempt + 1);
+  }
 
   React.useEffect(() => {
     function navigate() {
@@ -59,7 +66,11 @@ export function App() {
   function renderContent() {
     if (status === 'loading') return <p role="status">Cargando libros…</p>;
     if (status === 'error') {
-      return <p role="alert">No se pudieron cargar los libros. <button type="button" onClick={() => window.location.reload()}>Volver a intentar</button></p>;
+      return (
+        <p role="alert">No se pudieron cargar los libros.{' '}
+          <button type="button" onClick={retryCatalog}>Volver a intentar</button>
+        </p>
+      );
     }
     if (path === '/' || path === '/catalogo') {
       if (books.length === 0) return <p>Próximamente habrá nuevos libros.</p>;
