@@ -13,12 +13,15 @@ interface CartProps {
 }
 
 export function Cart({ books, quantities, changeQuantity, removeFromCart, clearCart }: CartProps) {
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const [message, setMessage] = React.useState('');
   const selectedBooks = books.filter((book) => quantities[book.id] > 0);
   const total = selectedBooks.reduce((sum, book) => sum + book.priceCents * quantities[book.id], 0);
 
   return (
     <section aria-labelledby="cart-title">
-      <h1 id="cart-title">Carrito</h1>
+      <h1 id="cart-title" ref={heading} tabIndex={-1}>Carrito</h1>
+      <p className="cart-message" role="status">{message}</p>
       {selectedBooks.length === 0 ? (
         <p>Tu carrito está vacío. <a href="#/catalogo">Explorar catálogo</a></p>
       ) : (
@@ -43,6 +46,8 @@ export function Cart({ books, quantities, changeQuantity, removeFromCart, clearC
                     aria-label={'Eliminar ' + book.title} onClick={() => {
                       if (window.confirm('¿Quieres eliminar todos los ejemplares de «' + book.title + '» del carrito?')) {
                         removeFromCart(book.id);
+                        setMessage('Se han eliminado todos los ejemplares de «' + book.title + '» del carrito.');
+                        heading.current?.focus();
                       }
                     }}>Eliminar</button>
                 </div>
@@ -54,6 +59,8 @@ export function Cart({ books, quantities, changeQuantity, removeFromCart, clearC
           <button className="remove-from-cart" type="button" onClick={() => {
             if (window.confirm('¿Quieres vaciar el carrito y eliminar todos los libros y sus ejemplares?')) {
               clearCart();
+              setMessage('Carrito vaciado.');
+              heading.current?.focus();
             }
           }}>Vaciar carrito</button>
           <a className="back-link" href="#/catalogo">Seguir explorando el catálogo</a>
