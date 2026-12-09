@@ -16,6 +16,21 @@ export function App() {
   const main = React.useRef<HTMLElement>(null);
   const [quantities, setQuantities] = React.useState<CartQuantities>({});
   const cartCount = Object.values(quantities).reduce((sum, quantity) => sum + quantity, 0);
+  const selectedBook = books.find((book) => path === '/libro/' + book.id);
+
+  React.useEffect(() => {
+    const pageTitles: Record<string, string> = {
+      '/': 'Inicio',
+      '/catalogo': 'Catálogo',
+      '/carrito': 'Carrito',
+    };
+    if (status === 'ready') {
+      const title = pageTitles[path] ?? selectedBook?.title ?? 'Página no encontrada';
+      document.title = title + ' · Pliegue';
+    } else {
+      document.title = 'Pliegue · Librería';
+    }
+  }, [path, status, selectedBook]);
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -85,14 +100,13 @@ export function App() {
           clearCart={() => setQuantities({})} />
       );
     }
-    const book = books.find((item) => path === '/libro/' + item.id);
-    if (book) {
+    if (selectedBook) {
       const requestedCatalog = params.get('catalogo') ?? '#/catalogo';
       const catalogHref = requestedCatalog === '#/catalogo' || requestedCatalog.startsWith('#/catalogo?')
         ? requestedCatalog
         : '#/catalogo';
       return (
-        <BookDetail book={book} quantity={quantities[book.id] ?? 0}
+        <BookDetail book={selectedBook} quantity={quantities[selectedBook.id] ?? 0}
           addToCart={addToCart} catalogHref={catalogHref} />
       );
     }
@@ -106,6 +120,11 @@ export function App() {
 
   return (
     <>
+      <a className="skip-link" href="#contenido-principal" onClick={(event) => {
+        event.preventDefault();
+        main.current?.focus();
+        main.current?.scrollIntoView({ block: 'start' });
+      }}>Saltar al contenido principal</a>
       <header className="site-header">
         <div className="container header-content">
           <a className="wordmark" href="#/" aria-label="Pliegue, inicio">Pliegue</a>
@@ -119,7 +138,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="container main-content" ref={main} tabIndex={-1}>
+      <main id="contenido-principal" className="container main-content" ref={main} tabIndex={-1}>
         {path === '/' && (
         <section className="introduction" aria-labelledby="welcome-title">
           <h1 id="welcome-title">Tu próxima gran lectura.</h1>
