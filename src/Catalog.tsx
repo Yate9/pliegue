@@ -50,6 +50,7 @@ export function Catalog({ books, params }: { books: Book[]; params: URLSearchPar
         {query && <> para «{query}»</>}
         {pageCount > 1 && <> · Página {page} de {pageCount}</>}
       </p>
+      {query && <a className="back-link" href={catalogLink('', 1)}>Mostrar todos los libros</a>}
       {matches.length > 0
         ? <BookGrid books={visibleBooks} catalogHref={catalogLink(query, page)} />
         : <p>No se encontraron libros. Prueba con otra palabra del título o la descripción.</p>}
