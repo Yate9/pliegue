@@ -37,8 +37,31 @@ También puedes usar Code → Download ZIP en GitHub. Extrae el ZIP, abre una te
 - Fichas accesibles desde las tarjetas, con cubierta, título, autor, precio, descripción, género, formato, páginas e idioma.
 - Carrito con cantidades, subtotales y total. El botón Añadir al carrito suma un ejemplar. Los controles del carrito permiten aumentar o disminuir la cantidad hasta un mínimo de uno.
 - Eliminación de todos los ejemplares de un libro y vaciado de todo el carrito, con confirmación previa en ambos casos.
+- Enlace Mostrar todos los libros para quitar una búsqueda y regresar a la primera página, incluso cuando no hay resultados.
+- Regreso desde una ficha a la búsqueda y página del catálogo desde las que se abrió.
+- Navegación con teclado, títulos de página y avisos al eliminar libros o vaciar el carrito. Tras confirmar esas acciones, el foco vuelve al encabezado del carrito.
+- Diseño adaptable: seis columnas en escritorio, tres en tableta y dos en móvil. Hasta 400 píxeles de ancho, el botón Buscar pasa debajo del campo.
 
 El carrito conserva su contenido al navegar dentro de la aplicación y se reinicia al recargar o cerrar la pestaña.
+
+## Guía de comprobación
+
+Con el servidor iniciado, comienza en una pestaña recién abierta o recargada para tener el carrito vacío. Los importes de este recorrido corresponden al catálogo incluido en el repositorio.
+
+1. Abre Inicio: deben aparecer la presentación y seis libros destacados. En Catálogo deben mostrarse 12 libros repartidos en dos páginas de seis.
+2. Desde la segunda página, busca `ULTIMO` pulsando Enter o Buscar: debe aparecer únicamente El último verano, aunque la consulta no lleve tilde. Abre su ficha y usa Volver al catálogo: debe conservarse la búsqueda.
+3. Busca `zzzinexistente`: deben aparecer cero resultados y un aviso. Usa Mostrar todos los libros: el campo debe quedar vacío y deben volver los 12 libros, en la primera página.
+4. Abre La costa quieta y añádela dos veces. Desde Inicio, abre El cielo de los otros y añádelo una vez. En Carrito deben aparecer tres ejemplares y un total de **58,30 €**.
+5. Disminuye una unidad de La costa quieta: el total debe ser **40,40 €**. El botón para disminuir debe quedar deshabilitado cuando solo haya un ejemplar de ese libro.
+6. Pulsa Eliminar en La costa quieta y cancela: el carrito debe conservarse. Repite y acepta: debe quedar El cielo de los otros, con un total de **22,50 €**, un aviso de eliminación y el foco en el encabezado Carrito.
+7. Pulsa Vaciar carrito y cancela: debe mantenerse el contenido. Repite y acepta: deben aparecer el aviso de vaciado, el mensaje de carrito vacío y el enlace Explorar catálogo. Añade después cualquier libro y recarga: el contador debe volver a cero.
+8. Recorre los enlaces y controles con Tab, Shift+Tab y Enter. Comprueba el enlace Saltar al contenido principal y el indicador de foco. Revisa también la web a 320, 768 y 1280 píxeles: el contenido debe poder usarse sin desplazamiento horizontal.
+
+Estas comprobaciones manuales complementan `npm run build`, que verifica los tipos y prepara los archivos de la aplicación. No hay un comando `npm test` configurado.
+
+## Entrega
+
+La URL que debe ponerse en la tarea es **https://github.com/Yate9/pliegue**. Al tratarse de un repositorio privado, comprueba en Settings → Collaborators que el profesor `yisus82` tenga acceso y que su invitación haya sido aceptada. Subir los commits a GitHub no envía por sí solo la tarea en la plataforma del centro.
 
 ## Archivos del proyecto
 
