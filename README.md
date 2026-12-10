@@ -59,9 +59,6 @@ Con el servidor iniciado, comienza en una pestaña recién abierta o recargada p
 
 Estas comprobaciones manuales complementan `npm run build`, que verifica los tipos y prepara los archivos de la aplicación. No hay un comando `npm test` configurado.
 
-## Entrega
-
-La URL que debe ponerse en la tarea es **https://github.com/Yate9/pliegue**. Al tratarse de un repositorio privado, comprueba en Settings → Collaborators que el profesor `yisus82` tenga acceso y que su invitación haya sido aceptada. Subir los commits a GitHub no envía por sí solo la tarea en la plataforma del centro.
 
 ## Archivos del proyecto
 
