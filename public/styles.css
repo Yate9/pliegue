@@ -359,7 +359,8 @@ h1 {
   margin-top: 2rem;
 }
 
-.add-to-cart {
+.add-to-cart,
+.checkout-button {
   padding: .8rem 1.1rem;
   border: 1px solid var(--green);
   border-radius: .2rem;
@@ -369,7 +370,8 @@ h1 {
   cursor: pointer;
 }
 
-.add-to-cart:hover {
+.add-to-cart:hover,
+.checkout-button:hover {
   background: #16342c;
 }
 
@@ -474,6 +476,21 @@ h1 {
 
 .cart-message {
   margin: 0;
+}
+
+.cart-checkout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  text-align: right;
+}
+
+.cart-checkout p {
+  margin: 0;
+  color: #59564b;
+  font: .9rem/1.5 Arial, Helvetica, sans-serif;
 }
 
 .cart-message:not(:empty) {

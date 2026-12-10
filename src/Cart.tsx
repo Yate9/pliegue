@@ -56,6 +56,19 @@ export function Cart({ books, quantities, changeQuantity, removeFromCart, clearC
             ))}
           </ul>
           <p className="cart-total" aria-live="polite">Total <strong>{formatPrice(total)}</strong></p>
+          <div className="cart-checkout">
+            <p id="checkout-note">Compra de demostración: no se realizará ningún cobro ni envío.</p>
+            <button className="checkout-button" type="button" aria-describedby="checkout-note"
+              onClick={() => {
+                if (window.confirm('¿Quieres finalizar esta compra ficticia por ' + formatPrice(total)
+                  + '? No se realizará ningún cobro ni envío.')) {
+                  clearCart();
+                  setMessage('¡Compra ficticia finalizada! Total simulado: ' + formatPrice(total)
+                    + '. No se ha realizado ningún cobro ni envío.');
+                  heading.current?.focus();
+                }
+              }}>Finalizar compra ficticia</button>
+          </div>
           <button className="remove-from-cart" type="button" onClick={() => {
             if (window.confirm('¿Quieres vaciar el carrito y eliminar todos los libros y sus ejemplares?')) {
               clearCart();
